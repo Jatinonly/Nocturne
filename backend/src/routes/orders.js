@@ -1,7 +1,3 @@
-/**
- * Orders, scoped to the logged-in user. The server re-prices the cart from the database
- * and never trusts prices, totals or payment status sent by the browser.
- */
 import { randomBytes } from 'node:crypto'
 import { Router } from 'express'
 import { config } from '../config.js'

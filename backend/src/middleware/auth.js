@@ -19,7 +19,6 @@ export function requireAuth(req, _res, next) {
   if (scheme !== 'Bearer' || !token) return next(new HttpError(401, 'Please log in to continue'))
   try {
     const payload = jwt.verify(token, config.jwt.secret, { algorithms: ['HS256'] })
-    // Tokens issued before the MongoDB switch carry a Postgres uuid; treat them as expired.
     if (!mongoose.isObjectIdOrHexString(payload.sub)) throw new Error('Invalid user id')
     req.userId = payload.sub
     next()

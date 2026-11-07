@@ -30,6 +30,7 @@ function signatureMatches(expected, supplied) {
 }
 
 // Its job is to calculate the signature that our server expects from Razorpay
+// here backend generates its own expected signature instead of blindly trusting the signature received from  frontend.
 function paymentSignature(orderId, paymentId) {
   return createHmac('sha256', config.razorpay.keySecret)
     .update(`${orderId}|${paymentId}`)
@@ -42,13 +43,7 @@ async function findOwnedOrder(session, orderId, userId) {
   return order
 }
 
-// Inside a transaction, any other request that writes the same order makes one of the two
-// transactions fail and retry, so these updates behave like the old `SELECT … FOR UPDATE`.
 
-/**
- * POST /api/payments/razorpay/webhook
- * Razorpay signs the exact raw request body with the configured webhook secret.
- */
 paymentsRouter.post('/razorpay/webhook', async (req, res) => {
   if (config.razorpay.mock) throw new HttpError(404, 'Webhook is disabled in Razorpay mock mode')
   if (!Buffer.isBuffer(req.body)) throw new HttpError(400, 'Webhook body must be raw JSON')
@@ -114,20 +109,26 @@ paymentsRouter.post('/razorpay/order', async (req, res) => {
       throw new HttpError(409, 'This order can no longer be paid')
     }
 
+    // multiplies by 100 because Razorpay expects the amount in paise, not rupees.
     const amount = Number(order.summary.total) * 100
     if (!Number.isSafeInteger(amount) || amount <= 0) {
       throw new HttpError(400, 'Order total is not a valid payment amount')
     }
 
+    //if razor pay is on mock mode
     if (config.razorpay.mock) {
+      // generates a fake Razorpay order ID.
       const mockOrderId = razorpayOrderId ?? `order_mock_${randomBytes(10).toString('hex')}`
       if (!razorpayOrderId) {
+        // saves that ID in your MongoDB order.
         await Order.updateOne(
           { _id: order._id },
           { $set: { 'payment.razorpayOrderId': mockOrderId } },
           { session },
         )
       }
+
+      // returns the amount and a mock key to the frontend
       return {
         id: mockOrderId,
         amount,

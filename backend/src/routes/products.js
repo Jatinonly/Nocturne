@@ -38,10 +38,10 @@ function toProduct(doc) {
   }
 }
 
-/**
- * The collection + search "base set" shared by the list, facets and search queries.
- * collections can be new, sale, men, women, ...; every search word must appear in one of SEARCH_FIELDS.
- */
+/*
+  The collection + search "base set" shared by the list, facets and search queries.
+  collections can be new, sale, men, women, ...; every search word must appear in one of SEARCH_FIELDS.
+*/
 function baseFilter(collection, words) {
   const filter = {}
   if (collection === 'new') filter.tags = 'new'
@@ -171,6 +171,7 @@ productsRouter.get('/', async (req, res) => {
   ])
 
   const items = listDocs.map(toProduct)
+  // Facets are calculated from all product documents that match base.
   res.json({ items, total: items.length, facets: buildFacets(facetDocs) })
 })
 

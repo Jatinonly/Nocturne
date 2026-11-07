@@ -45,7 +45,7 @@ authRouter.post('/login', async (req, res) => {
   const email = v.email(req.body?.email)
   const password = typeof req.body?.password === 'string' ? req.body.password : ''
 
-  // v.email() already lower-cases, matching how emails are stored.
+  // .lean() tells Mongoose to return a plain JavaScript object instead of a full Mongoose document.
   const user = await User.findOne({ email }).lean()
   const valid = await bcrypt.compare(password, user?.passwordHash ?? DUMMY_HASH)
   if (!user || !valid) throw new HttpError(401, 'Incorrect email or password')

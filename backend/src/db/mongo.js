@@ -1,7 +1,3 @@
-/* mongo.js mainly contains the MongoDB connection setup (via Mongoose).
-- connectDb() opens the connection on first use and reuses it afterwards.
-- withTransaction() runs a function inside a transaction (commit on success, abort on error).
-- closeDb() closes the connection on shutdown or at the end of a script. */
 import mongoose from 'mongoose'
 import { config } from '../config.js'
 import { HttpError } from '../lib/httpError.js'
@@ -12,7 +8,6 @@ mongoose.connection.on('error', (error) => console.error('MongoDB error:', error
 
 let connecting = null
 
-/** Opened on first use, so the server can boot (and say what's missing) before .env is filled in. */
 export function connectDb() {
   if (connecting) return connecting
   if (!process.env.MONGODB_URI) {
@@ -41,9 +36,10 @@ export async function pingDb() {
   await mongoose.connection.db.admin().ping()
 }
 
-/**
- * Runs `fn(session)` in a transaction. Pass `session` to every query inside it.
- * Transactions need a replica set (MongoDB Atlas clusters always are one).
+/*
+This runs the function fn inside a MongoDB transaction.
+- If fn completes successfully, the transaction is committed and its changes are saved.
+- If fn throws an error, the transaction is aborted and its changes are rolled back.
  */
 export async function withTransaction(fn) {
   await connectDb()
