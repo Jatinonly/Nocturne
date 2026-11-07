@@ -17,12 +17,16 @@ function toUser(doc) {
     id: doc._id.toString(),
     name: doc.name,
     email: doc.email,
+    role: doc.role || 'customer',
     ...(doc.phone ? { phone: doc.phone } : {}),
     createdAt: doc.createdAt.toISOString(),
   }
 }
 
-const toSession = (doc) => ({ user: toUser(doc), token: signToken(doc._id.toString()) })
+const toSession = (doc) => ({
+  user: toUser(doc),
+  token: signToken(doc._id.toString(), doc.role || 'customer'),
+})
 
 /** POST /api/auth/signup { name, email, password } → { user, token } */
 authRouter.post('/signup', async (req, res) => {

@@ -47,7 +47,7 @@ try {
   const hash = await bcrypt.hash(DEMO_USER.password, 12)
   await User.updateOne(
     { email: DEMO_USER.email },
-    { $setOnInsert: { name: DEMO_USER.name, passwordHash: hash, phone: DEMO_USER.phone } },
+    { $setOnInsert: { name: DEMO_USER.name, passwordHash: hash, phone: DEMO_USER.phone, role: 'customer' } },
     { upsert: true },
   )
   console.log(`✓ Seeded ${PRODUCTS.length} products and demo user ${DEMO_USER.email}`)
