@@ -5,7 +5,7 @@ export function Editorial() {
   return (
     <section aria-labelledby="editorial-title" className="border-t border-line">
       <img
-        src="/editorial.png"
+        src="/editorial.webp"
         alt="Models wearing the autumn–winter collection"
         loading="lazy"
         className="aspect-[4/3] w-full object-cover sm:aspect-[2/1]"

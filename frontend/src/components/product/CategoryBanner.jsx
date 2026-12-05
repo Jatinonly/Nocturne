@@ -11,6 +11,8 @@ export function CategoryBanner({
   cta = 'Discover now',
   className,
   imageClassName,
+  loading = 'lazy',
+  fetchPriority,
 }) {
   return (
     <section
@@ -20,7 +22,8 @@ export function CategoryBanner({
         src={image}
         alt=""
         className={cn('absolute inset-0 size-full object-cover', imageClassName)}
-        loading="lazy"
+        loading={loading}
+        fetchPriority={fetchPriority}
       />
       <div className="relative flex flex-col items-start gap-3 p-3 sm:p-4">
         <h2 className="text-mega font-medium tracking-tight text-accent uppercase">

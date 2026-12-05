@@ -31,15 +31,17 @@ export default function HomePage() {
       <div className="grid md:grid-cols-2">
         <CategoryBanner
           title="Women"
-          subtitle="Autumn–winter 2026"
-          image="/women.png"
+          subtitle="Autumn-winter 2026"
+          image="/women.webp"
           to="/shop/women"
           className="md:aspect-[4/5]"
+          loading="eager"
+          fetchPriority="high"
         />
         <CategoryBanner
           title="Men"
-          subtitle="Autumn–winter 2026"
-          image="/men.png"
+          subtitle="Autumn-winter 2026"
+          image="/men.webp"
           to="/shop/men"
           className="md:aspect-[4/5]"
           imageClassName="object-[center_43%]"
@@ -65,8 +67,8 @@ export default function HomePage() {
       <CategoryTiles />
 
       <div className="mt-10 grid sm:mt-14 md:grid-cols-2">
-        <CategoryBanner title="Bags" image="/model_bag.png" to="/shop/bags" />
-        <CategoryBanner title="Jewellery" image="/model_jewellery.png" to="/shop/jewellery" />
+        <CategoryBanner title="Bags" image="/model_bag.webp" to="/shop/bags" />
+        <CategoryBanner title="Jewellery" image="/model_jewellery.webp" to="/shop/jewellery" />
       </div>
       {loading || !data ? (
         <ProductGridSkeleton count={4} />

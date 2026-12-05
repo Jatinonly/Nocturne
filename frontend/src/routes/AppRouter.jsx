@@ -1,10 +1,10 @@
 import { lazy } from 'react'
 import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 import { Layout } from '@/components/layout/Layout'
+import HomePage from '@/pages/HomePage'
 import { GuestRoute, ProtectedRoute } from './ProtectedRoute'
 
-// Every page is code-split; <Layout> wraps them in <Suspense>.
-const HomePage = lazy(() => import('@/pages/HomePage'))
+// The homepage is ready for the first render; other pages load through Suspense.
 const ProductListingPage = lazy(() => import('@/pages/ProductListingPage'))
 const ProductDetailPage = lazy(() => import('@/pages/ProductDetailPage'))
 const CartPage = lazy(() => import('@/pages/CartPage'))
