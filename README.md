@@ -1,5 +1,9 @@
 # Nocturne
 
+[Visit the live site](https://nocturne-roan-alpha.vercel.app/)
+
+**Note:** Since the backend is hosted on Vercel's free tier, the first request after a period of inactivity may take 10-20 seconds to respond while the server spins up.
+
 An Indian clothing storefront (women, men, bags, shoes, jewellery). Customers browse and filter a catalogue, keep a cart and wishlist, sign up or log in, check out with **simulated Razorpay** or **cash on delivery**, and track their orders.
 
 It is an npm-workspaces monorepo: a **Vite + React 19** frontend and an **Express 5** API on **MongoDB (Mongoose)**. The frontend can also run **with no backend at all**, using in-browser mock services. Keep that in mind whenever you change a service.
